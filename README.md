@@ -4,12 +4,13 @@ Production-ready Odoo 19.0 setup with Docker Compose, featuring PostgreSQL 16, R
 
 ## Features
 
-- **Odoo 19.0** (Community Edition) - Latest version
+- **Odoo 19.0** (Community Edition) - Latest version with custom image
 - **PostgreSQL 16** with persistent storage and UUID support
-- **Redis 7** for session storage and caching (required for multi-instance)
+- **Redis 7** for session storage and caching
 - **Nginx** as reverse proxy and load balancer
 - **Multi-instance support** with horizontal scaling
-- **Custom addons** support
+- **Custom addons** support with automatic dependency installation
+- **Python dependencies** (pandas, numpy) pre-installed
 - **Environment-based configuration** (no hardcoded credentials)
 - **Persistent volumes** for data safety
 - **Health checks** for all services
@@ -123,6 +124,8 @@ docker compose ps odoo
        └── ...
    ```
 
+   **Important**: Ensure modules are directly in the `addons/` directory, not nested in subdirectories.
+
 2. Restart Odoo:
    ```bash
    docker compose restart odoo
@@ -133,6 +136,29 @@ docker compose ps odoo
    - Click **Update Apps List**
    - Search for your module
    - Click **Install**
+
+### Adding Python Dependencies
+
+If your custom addons require additional Python packages:
+
+1. Add them to `requirements.txt`:
+   ```
+   # requirements.txt
+   pandas>=2.0.0
+   your-package>=1.0.0
+   ```
+
+2. Rebuild the custom Odoo image:
+   ```bash
+   docker compose build odoo
+   ```
+
+3. Restart services:
+   ```bash
+   docker compose up -d --force-recreate odoo
+   ```
+
+**Pre-installed packages**: pandas, numpy
 
 ## Database Management
 

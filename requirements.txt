@@ -1,0 +1,12 @@
+# Python dependencies for custom Odoo addons
+# These will be installed automatically when building the custom Odoo image
+
+# Required by hrms_dashboard and other HR/analytics modules
+pandas>=2.0.0
+numpy>=1.26.0
+
+# Add other addon dependencies below as needed
+# Example:
+# xlrd>=2.0.0  # For Excel file reading
+# openpyxl>=3.0.0  # For modern Excel files
+# reportlab>=3.6.0  # For PDF generation

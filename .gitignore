@@ -52,3 +52,5 @@ wheels/
 # Database dumps
 *.sql
 *.dump
+
+addons/
